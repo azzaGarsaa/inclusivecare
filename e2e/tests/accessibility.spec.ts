@@ -58,6 +58,16 @@ test('form errors and signed-in pages have no detectable WCAG violations', async
   await expect(page.getByRole('heading', { level: 1, name: 'My account' })).toBeVisible();
   await expectNoAccessibilityViolations(page);
 
+  await nav.getByRole('link', { name: 'People I care for' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'People I care for' })).toBeVisible();
+  await expectNoAccessibilityViolations(page);
+
+  // The add form showing its validation errors.
+  await page.getByRole('link', { name: 'Add a person' }).click();
+  await page.getByRole('button', { name: 'Add this person' }).click();
+  await expect(page.getByLabel('First name')).toBeFocused();
+  await expectNoAccessibilityViolations(page);
+
   await nav.getByRole('link', { name: 'Users' }).click();
   await expect(page.getByRole('table')).toBeVisible();
   await expectNoAccessibilityViolations(page);

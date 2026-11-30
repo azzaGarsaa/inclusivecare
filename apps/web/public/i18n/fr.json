@@ -12,7 +12,8 @@
     "accessibility": "Réglages d'affichage",
     "signIn": "Se connecter",
     "signOut": "Se déconnecter",
-    "register": "Créer un compte"
+    "register": "Créer un compte",
+    "beneficiaries": "Mes proches"
   },
   "titles": {
     "home": "Accueil",
@@ -26,7 +27,10 @@
     "accessibility": "Réglages d'affichage",
     "adminUsers": "Gestion des utilisateurs",
     "adminUser": "Fiche utilisateur",
-    "notFound": "Page introuvable"
+    "notFound": "Page introuvable",
+    "beneficiaries": "Mes proches",
+    "beneficiaryNew": "Ajouter un proche",
+    "beneficiaryEdit": "Fiche d'un proche"
   },
   "common": {
     "pleaseWait": "Veuillez patienter…",
@@ -53,7 +57,8 @@
     "email": "Saisissez une adresse e-mail valide, par exemple nom@exemple.com.",
     "minLength": "Utilisez au moins {{ min }} caractères.",
     "maxLength": "Utilisez au plus {{ max }} caractères.",
-    "invalid": "Cette valeur n'est pas valide."
+    "invalid": "Cette valeur n'est pas valide.",
+    "birthDate": "Saisissez une date comprise entre le 1er janvier 1900 et aujourd'hui."
   },
   "errors": {
     "VALIDATION_FAILED": "Certaines informations ne sont pas valides. Vérifiez le formulaire puis réessayez.",
@@ -154,6 +159,10 @@
     "adminUsers": {
       "title": "Gestion des utilisateurs",
       "text": "Rechercher des utilisateurs, gérer leurs rôles et suspendre des comptes."
+    },
+    "beneficiaries": {
+      "title": "Mes proches",
+      "text": "Ajoutez un enfant ou un proche pour qui vous commandez, louez ou prenez rendez-vous."
     }
   },
   "account": {
@@ -243,5 +252,32 @@
     "PENDING_VERIFICATION": "En attente de confirmation de l'e-mail",
     "SUSPENDED": "Suspendu",
     "DEACTIVATED": "Supprimé"
+  },
+  "beneficiaries": {
+    "title": "Mes proches",
+    "intro": "Ajoutez les personnes pour qui vous agissez, par exemple un enfant ou un parent. Vous pourrez ensuite commander, louer du matériel et demander des rendez-vous pour elles. Elles n'ont pas besoin de leur propre compte.",
+    "add": "Ajouter un proche",
+    "empty": "Vous n'avez encore ajouté personne.",
+    "bornOn": "Né(e) le {{ date }}",
+    "back": "Retour à mes proches",
+    "newTitle": "Ajouter un proche",
+    "newIntro": "Vous seul(e) voyez ces informations. N'indiquez ici aucune donnée de santé ou médicale.",
+    "birthDate": "Date de naissance (facultative)",
+    "birthDateHint": "Aide à trouver du matériel adapté à son âge.",
+    "notGiven": "Non renseignée",
+    "create": "Ajouter cette personne",
+    "saved": "Les modifications ont été enregistrées.",
+    "viewOnly": "Vous pouvez consulter cette fiche, mais seules les personnes qui la gèrent peuvent la modifier.",
+    "notice": {
+      "created": "La personne a été ajoutée.",
+      "deleted": "La fiche a été supprimée."
+    },
+    "delete": {
+      "title": "Supprimer cette fiche",
+      "intro": "Le nom et la date de naissance sont effacés. Cette action est définitive.",
+      "submit": "Supprimer la fiche",
+      "confirmTitle": "Supprimer cette fiche ?",
+      "confirmMessage": "La fiche de {{ name }} sera supprimée. Cette action est définitive."
+    }
   }
 }

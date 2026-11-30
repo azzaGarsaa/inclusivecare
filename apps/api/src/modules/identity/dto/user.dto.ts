@@ -2,7 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsBoolean, IsEnum, IsIn, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 import { Locale, Role, UserStatus } from '../../../generated/prisma/client.js';
 import type { UserWithRoles } from '../repositories/users.repository.js';
-import { NameField, NewPasswordField } from './fields.js';
+import { NameField, NewPasswordField } from '../../../common/dto/fields.js';
 
 export const FONT_SCALES = [100, 112, 125, 150] as const;
 export const CONTRAST_MODES = ['default', 'high'] as const;

@@ -17,6 +17,21 @@ export function ApiData(model: Type<unknown>, status = 200) {
   );
 }
 
+/** Documents a `{ data: Model[] }` response (a short list, not paginated). */
+export function ApiDataList(model: Type<unknown>) {
+  return applyDecorators(
+    ApiExtraModels(model),
+    ApiResponse({
+      status: 200,
+      schema: {
+        type: 'object',
+        required: ['data'],
+        properties: { data: { type: 'array', items: { $ref: getSchemaPath(model) } } },
+      },
+    }),
+  );
+}
+
 /** Documents a `{ data: Model[], meta }` response. */
 export function ApiPage(model: Type<unknown>) {
   return applyDecorators(

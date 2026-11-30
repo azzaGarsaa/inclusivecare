@@ -49,6 +49,8 @@ model User {
   oneTimeTokens OneTimeToken[]
   consents      Consent[]
 
+  careRelationships CareRelationship[]
+
   @@index([status])
   @@index([createdAt])
   @@map("users")

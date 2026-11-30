@@ -680,6 +680,214 @@
           "Admin: users"
         ]
       }
+    },
+    "/api/v1/beneficiaries": {
+      "get": {
+        "operationId": "BeneficiariesController_list_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/BeneficiaryDto"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List the people I care for",
+        "tags": [
+          "Beneficiaries"
+        ]
+      },
+      "post": {
+        "description": "The creator can view, order, book and manage for this person.",
+        "operationId": "BeneficiariesController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBeneficiaryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/BeneficiaryDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add a person I care for",
+        "tags": [
+          "Beneficiaries"
+        ]
+      }
+    },
+    "/api/v1/beneficiaries/{id}": {
+      "get": {
+        "description": "Requires the VIEW scope.",
+        "operationId": "BeneficiariesController_get_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/BeneficiaryDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get a person I care for",
+        "tags": [
+          "Beneficiaries"
+        ]
+      },
+      "patch": {
+        "description": "Requires the MANAGE scope.",
+        "operationId": "BeneficiariesController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateBeneficiaryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/BeneficiaryDto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update a person's profile",
+        "tags": [
+          "Beneficiaries"
+        ]
+      },
+      "delete": {
+        "description": "Requires the MANAGE scope. Erases the name and date of birth for every caregiver.",
+        "operationId": "BeneficiariesController_delete_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete a person's profile",
+        "tags": [
+          "Beneficiaries"
+        ]
+      }
     }
   },
   "info": {
@@ -1021,6 +1229,91 @@
         "required": [
           "status"
         ]
+      },
+      "CareScope": {
+        "type": "string",
+        "enum": [
+          "VIEW",
+          "ORDER",
+          "BOOK",
+          "MANAGE"
+        ]
+      },
+      "BeneficiaryDto": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2016-04-21"
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CareScope"
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "birthDate",
+          "scopes",
+          "id",
+          "firstName",
+          "lastName",
+          "createdAt"
+        ]
+      },
+      "CreateBeneficiaryDto": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2016-04-21"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "firstName",
+          "lastName"
+        ]
+      },
+      "UpdateBeneficiaryDto": {
+        "type": "object",
+        "properties": {
+          "birthDate": {
+            "type": "string",
+            "nullable": true,
+            "format": "date",
+            "example": "2016-04-21"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          }
+        }
       }
     }
   }

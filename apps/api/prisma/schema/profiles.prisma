@@ -1,0 +1,44 @@
+/// What a caregiver may do for a beneficiary. Phase 1 stores no health or
+/// disability data, so VIEW covers the profile itself only.
+enum CareScope {
+  VIEW
+  ORDER
+  BOOK
+  MANAGE
+}
+
+/// A person who is cared for, for example a child. The profile needs no
+/// account of its own; caregivers act for it through care relationships.
+model Beneficiary {
+  id        String    @id @default(uuid()) @db.Uuid
+  firstName String    @map("first_name") @db.VarChar(80)
+  lastName  String    @map("last_name") @db.VarChar(80)
+  /// Optional. Used later for age-appropriate equipment, never shown to providers.
+  birthDate DateTime? @map("birth_date") @db.Date
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+  /// Set when the profile is deleted; the name is overwritten at the same time.
+  deletedAt DateTime? @map("deleted_at") @db.Timestamptz
+
+  careRelationships CareRelationship[]
+
+  @@map("beneficiaries")
+}
+
+/// Links a caregiver (a user) to a beneficiary with the scopes they hold.
+/// Revoked rather than deleted, so the history of who could act stays visible.
+model CareRelationship {
+  id            String      @id @default(uuid()) @db.Uuid
+  beneficiaryId String      @map("beneficiary_id") @db.Uuid
+  caregiverId   String      @map("caregiver_id") @db.Uuid
+  scopes        CareScope[]
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz
+  revokedAt     DateTime?   @map("revoked_at") @db.Timestamptz
+
+  beneficiary Beneficiary @relation(fields: [beneficiaryId], references: [id], onDelete: Cascade)
+  caregiver   User        @relation(fields: [caregiverId], references: [id], onDelete: Cascade)
+
+  @@unique([beneficiaryId, caregiverId])
+  @@index([caregiverId])
+  @@map("care_relationships")
+}

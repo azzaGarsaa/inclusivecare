@@ -8,9 +8,13 @@ export class LocalDatePipe implements PipeTransform {
 
   transform(value: string | null | undefined, style: 'date' | 'datetime' = 'date'): string {
     if (!value) return '';
+    // A calendar date (YYYY-MM-DD, e.g. a date of birth) has no time zone: format it as UTC
+    // so it does not show as the previous day west of Greenwich.
+    const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value);
     return new Intl.DateTimeFormat(this.language.lang(), {
       dateStyle: 'medium',
-      timeStyle: style === 'datetime' ? 'short' : undefined,
+      timeStyle: style === 'datetime' && !dateOnly ? 'short' : undefined,
+      timeZone: dateOnly ? 'UTC' : undefined,
     }).format(new Date(value));
   }
 }

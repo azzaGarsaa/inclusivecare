@@ -8,11 +8,15 @@ export type User = Schemas['UserDto'];
 export type Session = Schemas['SessionDto'];
 export type AccessibilitySettings = Schemas['AccessibilityDto'];
 export type PageMeta = Schemas['PageMetaDto'];
+export type Beneficiary = Schemas['BeneficiaryDto'];
+export type CareScope = Schemas['CareScope'];
 
 export type RegisterRequest = Schemas['RegisterDto'];
 export type LoginRequest = Schemas['LoginDto'];
 export type UpdateProfileRequest = Schemas['UpdateProfileDto'];
 export type ChangePasswordRequest = Schemas['ChangePasswordDto'];
+export type CreateBeneficiaryRequest = Schemas['CreateBeneficiaryDto'];
+export type UpdateBeneficiaryRequest = Schemas['UpdateBeneficiaryDto'];
 
 export type Role = User['roles'][number];
 export type UserStatus = User['status'];

@@ -32,6 +32,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/account/account.page').then((m) => m.AccountPage),
   },
   {
+    path: 'beneficiaries',
+    canActivate: [authGuard],
+    loadChildren: () =>
+      import('./features/beneficiaries/beneficiaries.routes').then((m) => m.BENEFICIARIES_ROUTES),
+  },
+  {
     path: 'admin',
     canActivate: [authGuard, adminGuard],
     loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),

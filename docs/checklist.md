@@ -29,8 +29,8 @@ A box is ticked only when the feature is implemented and covered by a passing te
 - [x] User administration: search, filters, pagination, roles, suspension
 - [x] Audit log for sensitive operations
 - [x] Transactional emails in three languages
-- [ ] Beneficiary profiles (a person cared for, with or without an account)
-- [ ] Care relationships: acting on behalf of a beneficiary, with scopes
+- [x] Beneficiary profiles (a person cared for, who needs no account), with a single access policy
+- [ ] Care relationships: inviting other caregivers, editing scopes, linking a beneficiary's own account
 - [ ] Addresses
 - [ ] Terms of use and privacy policy pages (legal text to be supplied)
 - [ ] Two-factor authentication for administrators

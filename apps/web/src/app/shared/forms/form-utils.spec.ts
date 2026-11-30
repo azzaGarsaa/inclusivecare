@@ -1,5 +1,11 @@
 import { FormControl, FormGroup } from '@angular/forms';
-import { emailValidators, newPasswordValidators, readyToSubmit } from './form-utils';
+import {
+  birthDateValidator,
+  emailValidators,
+  newPasswordValidators,
+  readyToSubmit,
+  todayIso,
+} from './form-utils';
 
 describe('readyToSubmit', () => {
   function setup() {
@@ -36,5 +42,34 @@ describe('readyToSubmit', () => {
     expect(control.errors).toHaveProperty('minlength');
     control.setValue('1234567890');
     expect(control.valid).toBe(true);
+  });
+});
+
+describe('birthDateValidator', () => {
+  const check = (value: string) =>
+    birthDateValidator(new FormControl(value, { nonNullable: true }));
+
+  it('accepts an empty value, since the date is optional', () => {
+    expect(check('')).toBeNull();
+  });
+
+  it('accepts dates from 1900 up to today', () => {
+    expect(check('1900-01-01')).toBeNull();
+    expect(check('2016-04-21')).toBeNull();
+    expect(check(todayIso())).toBeNull();
+  });
+
+  it('rejects future and too old dates', () => {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    expect(check(todayIso(tomorrow))).toEqual({ birthDate: true });
+    expect(check('1899-12-31')).toEqual({ birthDate: true });
+    expect(check('not a date')).toEqual({ birthDate: true });
+  });
+});
+
+describe('todayIso', () => {
+  it('formats the local calendar date as YYYY-MM-DD', () => {
+    expect(todayIso(new Date(2026, 0, 5, 23, 30))).toBe('2026-01-05');
   });
 });

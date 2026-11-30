@@ -1,10 +1,12 @@
 import { Injectable } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { AppException } from '../../../common/errors/app.exception.js';
 import { ErrorCode } from '../../../common/errors/error-codes.js';
 import { Prisma, Role, UserStatus } from '../../../generated/prisma/client.js';
 import { AuditService } from '../../audit/audit.service.js';
 import type { AuthenticatedUser, RequestOrigin } from '../authenticated-user.js';
 import { AccessibilityDto, ChangePasswordDto, UpdateProfileDto, UserDto } from '../dto/user.dto.js';
+import { UserDeletingEvent } from '../events.js';
 import { UsersRepository, UserWithRoles } from '../repositories/users.repository.js';
 import { PasswordService } from './password.service.js';
 import { TokenService } from './token.service.js';
@@ -17,6 +19,7 @@ export class AccountService {
     private readonly passwords: PasswordService,
     private readonly tokens: TokenService,
     private readonly audit: AuditService,
+    private readonly events: EventEmitter2,
   ) {}
 
   async getProfile(userId: string): Promise<UserDto> {
@@ -58,6 +61,9 @@ export class AccountService {
     if (actor.roles.includes(Role.ADMIN) && (await this.users.countActiveAdmins()) <= 1) {
       throw AppException.conflict(ErrorCode.LastAdmin, 'The last administrator account cannot be deleted.');
     }
+
+    // Other modules erase what belongs to the account (e.g. beneficiary profiles).
+    await this.events.emitAsync(UserDeletingEvent.NAME, new UserDeletingEvent(actor.id, origin.ipAddress));
 
     await this.tokens.revokeAllForUser(actor.id);
     await this.users.update(actor.id, {

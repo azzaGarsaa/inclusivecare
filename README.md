@@ -45,7 +45,7 @@ Created by the seed. All use the password `InclusiveCare-dev-2026`. Every person
 | --- | --- | --- |
 | `admin@inclusivecare.local` | Administrator | English |
 | `moderator@inclusivecare.local` | Moderator | Arabic |
-| `amina@inclusivecare.local` | User | French |
+| `amina@inclusivecare.local` | User, cares for a demo child profile | French |
 | `james@inclusivecare.local` | User | English |
 | `leila@inclusivecare.local` | User | Arabic |
 

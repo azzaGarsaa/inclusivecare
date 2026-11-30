@@ -68,7 +68,7 @@ export async function createTestApp(): Promise<TestApp> {
 
     async reset() {
       mailer.sent.length = 0;
-      await prisma.$executeRaw`TRUNCATE TABLE users, audit_logs CASCADE`;
+      await prisma.$executeRaw`TRUNCATE TABLE users, beneficiaries, audit_logs CASCADE`;
     },
 
     async createUser({ email, roles = [Role.USER], status = UserStatus.ACTIVE } = {}) {

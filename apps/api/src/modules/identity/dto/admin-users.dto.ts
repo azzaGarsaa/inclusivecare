@@ -2,7 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { ArrayNotEmpty, ArrayUnique, IsEnum, IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
 import { PageQueryDto } from '../../../common/dto/pagination.dto.js';
 import { Role, UserStatus } from '../../../generated/prisma/client.js';
-import { Trim } from './fields.js';
+import { Trim } from '../../../common/dto/fields.js';
 
 export class ListUsersQueryDto extends PageQueryDto {
   /** Matches part of the email, first name or last name. */

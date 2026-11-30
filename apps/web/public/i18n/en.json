@@ -12,7 +12,8 @@
     "accessibility": "Display settings",
     "signIn": "Sign in",
     "signOut": "Sign out",
-    "register": "Create an account"
+    "register": "Create an account",
+    "beneficiaries": "People I care for"
   },
   "titles": {
     "home": "Home",
@@ -26,7 +27,10 @@
     "accessibility": "Display settings",
     "adminUsers": "User management",
     "adminUser": "User details",
-    "notFound": "Page not found"
+    "notFound": "Page not found",
+    "beneficiaries": "People I care for",
+    "beneficiaryNew": "Add a person",
+    "beneficiaryEdit": "Person I care for"
   },
   "common": {
     "pleaseWait": "Please wait…",
@@ -53,7 +57,8 @@
     "email": "Enter a valid email address, for example name@example.com.",
     "minLength": "Use at least {{ min }} characters.",
     "maxLength": "Use at most {{ max }} characters.",
-    "invalid": "This value is not valid."
+    "invalid": "This value is not valid.",
+    "birthDate": "Enter a date between 1 January 1900 and today."
   },
   "errors": {
     "VALIDATION_FAILED": "Some of the information is not valid. Please check the form and try again.",
@@ -154,6 +159,10 @@
     "adminUsers": {
       "title": "User management",
       "text": "Find users, manage their roles and suspend accounts."
+    },
+    "beneficiaries": {
+      "title": "People I care for",
+      "text": "Add a child or relative you order, rent or book for."
     }
   },
   "account": {
@@ -243,5 +252,32 @@
     "PENDING_VERIFICATION": "Awaiting email confirmation",
     "SUSPENDED": "Suspended",
     "DEACTIVATED": "Deleted"
+  },
+  "beneficiaries": {
+    "title": "People I care for",
+    "intro": "Add the people you act for, such as a child or a relative. You can then order, rent equipment and request appointments for them. They do not need an account of their own.",
+    "add": "Add a person",
+    "empty": "You have not added anyone yet.",
+    "bornOn": "Born on {{ date }}",
+    "back": "Back to the people I care for",
+    "newTitle": "Add a person",
+    "newIntro": "Only you can see this information. Do not enter health or medical details here.",
+    "birthDate": "Date of birth (optional)",
+    "birthDateHint": "Helps find equipment suited to their age.",
+    "notGiven": "Not given",
+    "create": "Add this person",
+    "saved": "The changes have been saved.",
+    "viewOnly": "You can see this profile, but only the people who manage it can change it.",
+    "notice": {
+      "created": "The person has been added.",
+      "deleted": "The profile has been deleted."
+    },
+    "delete": {
+      "title": "Delete this profile",
+      "intro": "The name and date of birth are erased. This cannot be undone.",
+      "submit": "Delete the profile",
+      "confirmTitle": "Delete this profile?",
+      "confirmMessage": "The profile of {{ name }} will be deleted. This cannot be undone."
+    }
   }
 }

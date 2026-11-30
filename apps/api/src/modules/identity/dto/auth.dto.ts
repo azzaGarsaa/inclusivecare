@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Equals, IsEnum, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 import { Locale } from '../../../generated/prisma/client.js';
-import { EmailField, NameField, NewPasswordField } from './fields.js';
+import { EmailField, NameField, NewPasswordField } from '../../../common/dto/fields.js';
 import { UserDto } from './user.dto.js';
 
 export class RegisterDto {

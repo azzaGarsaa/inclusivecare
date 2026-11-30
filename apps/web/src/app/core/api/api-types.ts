@@ -309,6 +309,55 @@ export interface paths {
         patch: operations["AdminUsersController_setStatus_v1"];
         trace?: never;
     };
+    "/api/v1/beneficiaries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List the people I care for */
+        get: operations["BeneficiariesController_list_v1"];
+        put?: never;
+        /**
+         * Add a person I care for
+         * @description The creator can view, order, book and manage for this person.
+         */
+        post: operations["BeneficiariesController_create_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/beneficiaries/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a person I care for
+         * @description Requires the VIEW scope.
+         */
+        get: operations["BeneficiariesController_get_v1"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete a person's profile
+         * @description Requires the MANAGE scope. Erases the name and date of birth for every caregiver.
+         */
+        delete: operations["BeneficiariesController_delete_v1"];
+        options?: never;
+        head?: never;
+        /**
+         * Update a person's profile
+         * @description Requires the MANAGE scope.
+         */
+        patch: operations["BeneficiariesController_update_v1"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -390,6 +439,39 @@ export interface components {
         UpdateStatusDto: {
             /** @enum {string} */
             status: "ACTIVE" | "SUSPENDED";
+        };
+        /** @enum {string} */
+        CareScope: "VIEW" | "ORDER" | "BOOK" | "MANAGE";
+        BeneficiaryDto: {
+            /**
+             * Format: date
+             * @example 2016-04-21
+             */
+            birthDate: string | null;
+            scopes: components["schemas"]["CareScope"][];
+            id: string;
+            firstName: string;
+            lastName: string;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        CreateBeneficiaryDto: {
+            /**
+             * Format: date
+             * @example 2016-04-21
+             */
+            birthDate?: string | null;
+            firstName: string;
+            lastName: string;
+        };
+        UpdateBeneficiaryDto: {
+            /**
+             * Format: date
+             * @example 2016-04-21
+             */
+            birthDate?: string | null;
+            firstName?: string;
+            lastName?: string;
         };
     };
     responses: never;
@@ -802,6 +884,121 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["UserDto"];
+                    };
+                };
+            };
+        };
+    };
+    BeneficiariesController_list_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BeneficiaryDto"][];
+                    };
+                };
+            };
+        };
+    };
+    BeneficiariesController_create_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateBeneficiaryDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BeneficiaryDto"];
+                    };
+                };
+            };
+        };
+    };
+    BeneficiariesController_get_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BeneficiaryDto"];
+                    };
+                };
+            };
+        };
+    };
+    BeneficiariesController_delete_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BeneficiariesController_update_v1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateBeneficiaryDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["BeneficiaryDto"];
                     };
                 };
             };

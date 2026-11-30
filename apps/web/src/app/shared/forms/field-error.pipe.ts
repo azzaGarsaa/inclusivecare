@@ -24,6 +24,7 @@ export class FieldErrorPipe implements PipeTransform {
         max: errors['maxlength'].requiredLength,
       });
     }
+    if (errors['birthDate']) return this.transloco.translate('validation.birthDate');
     return this.transloco.translate('validation.invalid');
   }
 }

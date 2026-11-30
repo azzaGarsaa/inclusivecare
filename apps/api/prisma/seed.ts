@@ -4,7 +4,7 @@
  */
 import { PrismaPg } from '@prisma/adapter-pg';
 import argon2 from 'argon2';
-import { Locale, PrismaClient, Role, UserStatus } from '../src/generated/prisma/client.js';
+import { CareScope, Locale, PrismaClient, Role, UserStatus } from '../src/generated/prisma/client.js';
 
 const DEV_PASSWORD = 'InclusiveCare-dev-2026';
 
@@ -56,6 +56,22 @@ try {
         status: UserStatus.ACTIVE,
         emailVerifiedAt: new Date(),
         roles: { create: roles.map((role) => ({ role })) },
+      },
+    });
+  }
+
+  // Amina cares for her son, who has no account of his own.
+  const amina = await prisma.user.findUniqueOrThrow({ where: { email: 'amina@inclusivecare.local' } });
+  const hasProfile = await prisma.careRelationship.count({
+    where: { caregiverId: amina.id, revokedAt: null, beneficiary: { deletedAt: null } },
+  });
+  if (hasProfile === 0) {
+    await prisma.beneficiary.create({
+      data: {
+        firstName: 'Rayan',
+        lastName: 'Trabelsi',
+        birthDate: new Date('2016-04-21T00:00:00Z'),
+        careRelationships: { create: { caregiverId: amina.id, scopes: Object.values(CareScope) } },
       },
     });
   }

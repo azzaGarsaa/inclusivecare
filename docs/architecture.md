@@ -33,6 +33,7 @@ Redis is provisioned in `docker-compose.yml` but not used yet. It arrives with b
 | Module | Responsibility |
 | --- | --- |
 | `identity` | Registration, email verification, sign-in, sessions, password reset, own account, user administration, roles |
+| `profiles` | Beneficiary profiles, care relationships and `CareAccessPolicy`, the one place that decides who may act for whom |
 | `mail` | `Mailer` contract and its SMTP implementation |
 | `audit` | Append-only log of sensitive operations |
 | `health` | Liveness and database check |
@@ -46,6 +47,9 @@ Redis is provisioned in `docker-compose.yml` but not used yet. It arrives with b
 - Every route requires a signed-in user unless marked `@Public()`. `@Roles(...)` restricts
   further.
 - Validation uses `class-validator` DTOs; unknown properties are rejected.
+- Modules talk through their `index.ts` or through in-process events (`@nestjs/event-emitter`).
+  An event that must complete before the caller carries on is sent with `emitAsync`, and its
+  listener sets `suppressErrors: false` so a failure reaches the caller.
 - The OpenAPI document is generated from the code (Swagger UI at `/api/docs` outside
   production). The web app's types are generated from it with `npm run api:types`.
 
@@ -71,18 +75,38 @@ too young for the security core. Worth revisiting once it is stable.
 Platform roles are `USER`, `MODERATOR` and `ADMIN`; a user can hold several, and everyone holds
 `USER`. Permissions are expressed in code with `@Roles`. Administrators cannot change their own
 roles or status, which also guarantees one administrator always remains. Organisation
-membership and care relationships (acting for another person) are added in later milestones.
+membership is added in a later milestone.
+
+### Acting for another person
+
+A beneficiary is a person who is cared for, such as a child, and needs no account. A care
+relationship links a user (the caregiver) to a beneficiary with scopes: `VIEW`, `ORDER`, `BOOK`,
+`MANAGE`. Whoever creates a profile receives all four.
+
+`CareAccessPolicy.require(caregiverId, beneficiaryId, scope)` is the only check. A user with no
+active relationship gets 404, so a profile's existence is not revealed; a user with a
+relationship but not the scope gets 403. Later modules (orders, rentals, appointments) import
+the policy from `profiles` rather than reading relationships themselves.
+
+No health or disability data is stored in Phase 1: a profile holds a name and an optional date
+of birth. Audit entries record which fields changed, never their values. Administrators have no
+endpoint to read profiles.
+
+Deleting a profile overwrites its name and date of birth and revokes every relationship; the row
+stays for later records. When a caregiver deletes their account, the identity module emits
+`UserDeletingEvent` and waits: profiles nobody else manages are erased and the caregiver's other
+relationships are revoked before the account itself is erased.
 
 ### Account deletion
 
 Deleting an account closes it and overwrites the email, name and password hash. The row is
 kept so later records (orders, reviews) keep a valid owner. The email address becomes free to
-register again.
+register again. Beneficiary profiles the user managed alone are erased with it (see above).
 
 ### Database
 
 Tables so far: `users`, `user_roles`, `refresh_tokens`, `one_time_tokens`, `consents`,
-`audit_logs`. All primary keys are UUIDs and all timestamps are `timestamptz`.
+`audit_logs`, `beneficiaries`, `care_relationships`. All primary keys are UUIDs and all timestamps are `timestamptz`.
 
 ## Web
 

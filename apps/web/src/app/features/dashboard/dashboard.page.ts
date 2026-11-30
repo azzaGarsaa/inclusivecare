@@ -21,6 +21,12 @@ import { PageHeading } from '../../shared/ui/page-heading';
         <ul class="tiles">
           <li class="card">
             <h2>
+              <a routerLink="/beneficiaries">{{ t('dashboard.beneficiaries.title') }}</a>
+            </h2>
+            <p>{{ t('dashboard.beneficiaries.text') }}</p>
+          </li>
+          <li class="card">
+            <h2>
               <a routerLink="/account">{{ t('dashboard.account.title') }}</a>
             </h2>
             <p>{{ t('dashboard.account.text') }}</p>
