@@ -10,6 +10,7 @@
     "node": ">=24.15.0"
   },
   "scripts": {
+    "dev": "docker compose up -d --wait && npm run db:deploy -w api && concurrently --kill-others-on-fail --names api,web --prefix-colors blue,magenta \"npm:dev:api\" \"npm:dev:web\"",
     "infra:up": "docker compose up -d",
     "infra:down": "docker compose down",
     "dev:api": "npm run start:dev -w api",
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
-    "@playwright/test": "^1.65.0"
+    "@playwright/test": "^1.65.0",
+    "concurrently": "^10.0.7"
   }
 }

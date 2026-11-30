@@ -29,10 +29,13 @@ sed 's|/inclusivecare?|/inclusivecare_test?|; s|^NODE_ENV=.*|NODE_ENV=test|' app
 npm run db:deploy -w api
 npm run db:seed -w api
 
-# In two terminals
-npm run dev:api      # http://localhost:3333/api/v1   (Swagger UI: /api/docs)
-npm run dev:web      # http://localhost:4200
+# Infrastructure, pending migrations, API and web app in one terminal
+npm run dev          # API http://localhost:3333/api/v1 (Swagger UI: /api/docs), web http://localhost:4200
 ```
+
+`npm run dev` starts the Docker services, applies any pending migrations, then runs the API and
+the web app side by side with reload (Ctrl+C stops both). To run one side alone, use
+`npm run dev:api` or `npm run dev:web` in separate terminals.
 
 Emails sent in development (confirmation and reset links) appear in Mailpit at
 <http://localhost:8025>.
@@ -53,6 +56,7 @@ Created by the seed. All use the password `InclusiveCare-dev-2026`. Every person
 
 | Command | What it does |
 | --- | --- |
+| `npm run dev` | Start the infrastructure, apply migrations, then run the API and the web app together |
 | `npm run dev:api` / `npm run dev:web` | Start the API / the web app with reload |
 | `npm run build` | Production build of both apps |
 | `npm test` | Unit tests of both apps |
